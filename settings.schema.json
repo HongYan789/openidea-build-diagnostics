@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "properties": {
+    "buildTool": {
+      "type": "string",
+      "title": "Build Tool",
+      "enum": ["auto", "gradle", "maven", "custom"],
+      "default": "auto",
+      "description": "Build system to use. 'auto' detects Gradle (gradlew/settings.gradle/build.gradle) or Maven (mvnw/pom.xml) automatically."
+    },
+    "gradleTasks": {
+      "type": "string",
+      "title": "Gradle Tasks",
+      "default": "compileJava compileTestJava",
+      "description": "Gradle tasks to run for compile checking (space-separated)."
+    },
+    "gradleExtraArgs": {
+      "type": "string",
+      "title": "Gradle Extra Arguments",
+      "default": "--continue --console=plain",
+      "description": "Extra Gradle arguments. Add '--no-daemon' to release Gradle daemon memory immediately after each check."
+    },
+    "mavenGoals": {
+      "type": "string",
+      "title": "Maven Goals",
+      "default": "test-compile",
+      "description": "Maven goals to run for compile checking (space-separated)."
+    },
+    "mavenExtraArgs": {
+      "type": "string",
+      "title": "Maven Extra Arguments",
+      "default": "-fn -B",
+      "description": "Extra Maven arguments (-fn continues across modules, -B disables ANSI colors)."
+    },
+    "customCommand": {
+      "type": "string",
+      "title": "Custom Build Command",
+      "default": "",
+      "description": "Custom shell command to execute in each detected project root when buildTool is 'custom' (or as override for other build tools like Bazel/Ant/SBT)."
+    },
+    "javaHome": {
+      "type": "string",
+      "title": "JAVA_HOME Override",
+      "default": "",
+      "description": "Optional JAVA_HOME path for running Gradle/Maven (for example, your JDK 11 home)."
+    },
+    "includeWarnings": {
+      "type": "boolean",
+      "title": "Include Compiler Warnings",
+      "default": false,
+      "description": "Also publish compiler warnings in addition to errors."
+    }
+  }
+}

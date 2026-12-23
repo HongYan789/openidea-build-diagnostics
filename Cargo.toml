@@ -1,0 +1,23 @@
+[package]
+name = "openidea-build-diagnostics"
+version = "0.1.0"
+edition = "2024"
+description = "On-demand Gradle/Maven/custom build diagnostics for OpenIDEA editors without heavy JVM language servers."
+license = "MIT"
+repository = "https://github.com/HongYan789/openidea-build-diagnostics"
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+openidea-plugin = { git = "https://github.com/l0ng-ai/openidea", tag = "v0.1.62" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"

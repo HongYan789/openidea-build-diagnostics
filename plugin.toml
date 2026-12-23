@@ -1,0 +1,74 @@
+id = "hongyan.build-diagnostics"
+name = "Build Diagnostics"
+version = "0.1.0"
+description = "Run on-demand Gradle, Maven, or custom compiler checks and publish javac/Maven errors directly to OpenIDEA editor squiggles and Problems view."
+authors = ["HongYan789"]
+homepage = "https://github.com/HongYan789/openidea-build-diagnostics"
+license = "MIT"
+categories = ["linters", "tools"]
+engines.openidea = "^1.3"
+wasm = "dist/plugin.wasm"
+activation = ["on-language:java"]
+
+[capabilities]
+required = ["project.read", "process:sh"]
+optional = ["editor.read", "storage"]
+
+[contributes.settings]
+title = "Build Diagnostics"
+schema = "settings.schema.json"
+
+[[contributes.commands]]
+id = "check-current"
+title = "Build Diagnostics: Check Current Project"
+category = "Build Diagnostics"
+
+[[contributes.commands]]
+id = "check-all"
+title = "Build Diagnostics: Check All Projects in Workspace"
+category = "Build Diagnostics"
+
+[[contributes.commands]]
+id = "clear"
+title = "Build Diagnostics: Clear Diagnostics"
+category = "Build Diagnostics"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "check-current"
+submenu = "Build Diagnostics"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "check-all"
+submenu = "Build Diagnostics"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "clear"
+submenu = "Build Diagnostics"
+
+[[contributes.menus]]
+menu = "tools"
+command = "check-current"
+
+[[contributes.menus]]
+menu = "tools"
+command = "check-all"
+
+[[contributes.menus]]
+menu = "tools"
+command = "clear"
+
+[[contributes.keymaps]]
+command = "check-current"
+key = "Ctrl+Alt+Shift+B"
+mac = "Meta+Alt+Shift+B"
+
+[[contributes.statusBar]]
+id = "status"
+text = "Build Check"
+tooltip = "Run Build Diagnostics on current project (click to check)"
+command = "check-current"
+align = "left"
+priority = 50

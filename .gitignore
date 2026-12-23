@@ -1,0 +1,4 @@
+/target/
+*.oiplugin
+/dist/*.zip
+.DS_Store
